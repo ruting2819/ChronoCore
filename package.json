@@ -1,0 +1,16 @@
+{
+  "name": "chronocore",
+  "version": "2.4.0",
+  "description": "ChronoCore — Offline-first personal day planner, timeline, 3-tier planning, memos & BYOK AI approval gate",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "Ruting <ruting2819@gmail.com>",
+  "scripts": {
+    "dev:web": "npm --prefix web run dev",
+    "build:web": "npm --prefix web run build",
+    "build:apk": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-apk.ps1"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

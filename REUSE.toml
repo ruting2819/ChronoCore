@@ -1,0 +1,33 @@
+version = 1
+SPDX-PackageName = "ChronoCore"
+SPDX-PackageSupplier = "Ruting <ruting2819@gmail.com>"
+SPDX-PackageDownloadLocation = "https://github.com/ruting2819/ChronoCore"
+
+[[annotations]]
+path = [
+  "*.md",
+  "*.json",
+  "*.txt",
+  "web/package.json",
+  "web/tsconfig.json",
+  "web/vite.config.ts",
+  "web/index.html",
+  "web/src/index.css",
+  "web/src/components/*.tsx",
+  "web/src/lib/core_modules.d.ts",
+  "web/src/lib/date.ts",
+  "web/src/lib/holidays.ts",
+  "web/src/lib/import_bundle.ts",
+  "web/src/lib/theme.ts",
+  "web/src/lib/types.ts",
+  "web/dist/**",
+  "android/AndroidManifest.xml",
+  "android/res/**",
+  "scripts/build-apk.ps1",
+  "docs/**",
+  "assets/**",
+  "*.apk",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Ruting <ruting2819@gmail.com>"
+SPDX-License-Identifier = "Apache-2.0"

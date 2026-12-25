@@ -1,0 +1,14 @@
+node_modules/
+web/node_modules/
+web/dist/
+android/build/
+.keystore/
+*.jks
+*.keystore
+data/
+*.db
+*.db-wal
+*.db-shm
+ChronoCore-*.apk
+.DS_Store
+Thumbs.db
