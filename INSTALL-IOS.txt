@@ -1,0 +1,39 @@
+ChronoCore v2.4.0 — iOS / iPadOS 未签名安装包使用与防丢数据指南
+================================================================
+
+一、这是什么文件？
+- ChronoCore-v2.4.0-unsigned.ipa 是尚未附加个人 Apple ID 签名的通用安装包，支持 iPhone 与 iPad（要求 iOS / iPadOS 16.4 及以上）。
+- 应用 100% 纯离线端侧运行，无账号注册、无中转服务器、无需付费苹果开发者年费（$99/年）。
+- 由于未经 App Store 商店分发，安装时需要用你自己的免费 Apple ID 通过侧载工具完成本机签名装机。
+
+二、安装步骤（Windows 推荐 Sideloadly 或 AltStore / 爱思助手）
+方式 A · Sideloadly（Windows / macOS 最省心）
+1. 用数据线连接 iPhone / iPad 到电脑，在手机上点「信任此电脑」。
+2. 打开 Sideloadly，拖入 ChronoCore-v2.4.0-unsigned.ipa。
+3. 填写你的免费 Apple ID（仅发送给苹果官方服务器签发 7 天测试证书，建议也可使用专门的备用 Apple ID）。
+4. 点击 Start，等待进度条完成即可在桌面看到 ChronoCore 图标。
+
+方式 B · AltStore / SideStore（适合后续无线续签）
+1. 先按官方说明在电脑与手机配置好 AltStore / SideStore。
+2. 将 ChronoCore-v2.4.0-unsigned.ipa 发送到手机「文件 App」，在 AltStore / SideStore 的 My Apps 页面点左上角「+」选中该文件即可签名安装。
+
+方式 C · 爱思助手（Windows）
+1. 连接设备后进入「工具箱 → IPA 签名」，添加 ChronoCore-v2.4.0-unsigned.ipa。
+2. 使用你的 Apple ID 完成签名后，直接点击「安装」推送至设备。
+
+三、首次打开前必做（iOS 16+）
+1. 信任开发者证书：打开「设置 → 通用 → VPN 与设备管理」，找到你的 Apple ID 邮箱，点击「信任」。
+2. 开启开发者模式（如系统提示需要）：打开「设置 → 隐私与安全性 → 开发者模式」，开启后按提示重启设备并确认。
+
+四、7 天免费签名到期怎么续签？（重要：不丢数据！）
+- 免费个人 Apple ID 签发的证书有效期为 7 天，到期后点击图标会闪退或提示「无法验证」。
+- 正确续签方法：【不要卸载旧 App！】直接用【同一个 Apple ID】和【同一款侧载工具】重新把 ChronoCore-v2.4.0-unsigned.ipa 覆盖安装一次即可恢复打开，原有日程、备忘与规划数据完整保留。
+
+五、双重防丢数据保障（推荐定期操作）
+1. 应用内随时导出：进入「全局设置 → 数据」，可随时点击「立即快照备份」或「全量 JSON 导出」发送到微信收藏、网盘或电脑。
+2. 即使 7 天过期打不开也能取回备份：本应用已开启系统「文件共享」，快照备份保存在「文件 App → 浏览 → 我的 iPhone / 我的 iPad → ChronoCore → Backups」目录（默认不自动上传 iCloud）。只要未卸载 App，随时可直接拷贝 `.db` 备份文件留存。
+
+六、开源与免责声明
+- 本软件基于 Apache-2.0 协议按原样提供，开发者：Ruting <ruting2819@gmail.com>。
+- AI 规划采用自填 API Key 直连模式，密钥加密保存在系统钥匙串（Keychain）中，不写入数据库或导出文件；公网接口强制 HTTPS，仅局域网本地模型允许 HTTP。
+- 官方开源仓库：https://github.com/ruting2819/ChronoCore

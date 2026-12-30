@@ -1,0 +1,23 @@
+{
+  "name": "ChronoCore",
+  "edition": "Release Edition",
+  "version": "2.4.0",
+  "package_id": "com.ruting.chronocore",
+  "global_package_id": "com.ruting.chronocore.global",
+  "version_code": 20400,
+  "min_sdk": 26,
+  "target_sdk": 35,
+  "ios_min_version": "16.4",
+  "ios_device_family": "universal",
+  "license": "Apache-2.0",
+  "author": "Ruting <ruting2819@gmail.com>",
+  "release_channel": "public-release",
+  "attribution_digest": "82d6fbc17c34297d25e8e7d6af898cff1a421a6c915135c24de71577755235a9",
+  "apk_file": "ChronoCore-v2.4.0.apk",
+  "apk_size_bytes": 275139,
+  "apk_sha256": "d0d3f4d259448fb0a881a9452bdf8ba67c8370988d5165a04d83e85f7d62fbc1",
+  "global_apk_file": "ChronoCore-v2.4.0-global.apk",
+  "global_apk_size_bytes": 283331,
+  "global_apk_sha256": "25aa66c1cfa7c3150533aa74d0557591858fda9406b618354175212a05249756",
+  "built_at": "2026-12-30T06:44:21.480Z"
+}

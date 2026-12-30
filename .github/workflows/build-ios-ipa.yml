@@ -1,0 +1,78 @@
+# SPDX-FileCopyrightText: 2026 Ruting <ruting2819@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+
+name: Build Unsigned iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build-ios-ipa:
+    runs-on: macos-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build web assets and stage into iOS bundle
+        run: |
+          npm --prefix web install
+          npm --prefix web run build
+          rm -rf ios/ChronoCore/www/*
+          cp -R web/dist/. ios/ChronoCore/www/
+          test -f ios/ChronoCore/www/index.html
+
+      - name: Ensure XcodeGen is installed
+        run: |
+          command -v xcodegen >/dev/null 2>&1 || brew install xcodegen
+          xcodegen --version
+
+      - name: Generate Xcode project
+        run: xcodegen generate --spec ios/project.yml
+
+      - name: Build unsigned Release app bundle
+        run: |
+          xcodebuild \
+            -project ios/ChronoCore.xcodeproj \
+            -scheme ChronoCore \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath ios/build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            AD_HOC_CODE_SIGNING_ALLOWED=YES \
+            clean build
+
+      - name: Package unsigned IPA and verify bundle contents
+        run: |
+          APP_PATH="ios/build/Build/Products/Release-iphoneos/ChronoCore.app"
+          test -d "$APP_PATH"
+          VERSION=$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" "$APP_PATH/Info.plist")
+          IPA_NAME="ChronoCore-v${VERSION}-unsigned.ipa"
+          rm -rf ipa_stage "$IPA_NAME" "${IPA_NAME}.sha256"
+          mkdir -p ipa_stage/Payload
+          cp -R "$APP_PATH" ipa_stage/Payload/
+          (cd ipa_stage && zip -r -y "../${IPA_NAME}" Payload)
+          unzip -l "$IPA_NAME" | grep -q "Payload/ChronoCore.app/www/index.html"
+          shasum -a 256 "$IPA_NAME" > "${IPA_NAME}.sha256"
+          ls -lh "$IPA_NAME" "${IPA_NAME}.sha256"
+          cat "${IPA_NAME}.sha256"
+
+      - name: Upload unsigned IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ChronoCore-iOS-unsigned-ipa
+          path: |
+            ChronoCore-v*-unsigned.ipa
+            ChronoCore-v*-unsigned.ipa.sha256
+          if-no-files-found: error

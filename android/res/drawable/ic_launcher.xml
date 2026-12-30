@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Obsidian background -->
+    <path
+        android:fillColor="#151922"
+        android:pathData="M0,0h108v108h-108z" />
+    <!-- Inner elevated card -->
+    <path
+        android:fillColor="#1C2230"
+        android:pathData="M24,16h60a8,8 0 0,1 8,8v60a8,8 0 0,1 -8,8h-60a8,8 0 0,1 -8,-8v-60a8,8 0 0,1 8,-8z" />
+    <!-- Primary clock ring -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#7AA2F7"
+        android:strokeWidth="5.5"
+        android:strokeLineCap="round"
+        android:pathData="M54,28a26,26 0 1,1 -0.01,0z" />
+    <!-- Clock hands -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#D8E0ED"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M54,38v16l11,7" />
+    <!-- Approval gate emerald badge -->
+    <path
+        android:fillColor="#58C996"
+        android:pathData="M75,33m-6,0a6,6 0 1,0 12,0a6,6 0 1,0 -12,0" />
+</vector>
