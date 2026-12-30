@@ -1,18 +1,25 @@
 # Changelog — ChronoCore Release Edition
 
+**English** | [简体中文](./CHANGELOG.zh-CN.md)
+
+## v2.4.0 — Global Edition (2026-12-30)
+
+### 100% English Monolingual Build (`com.ruting.chronocore.global`)
+- **Build-time monolingual architecture**: Added `edition.ts` (`EDITION` / `IS_GLOBAL` / `L(zh, en)`), Vite `--mode global` (`web/dist-global`), and `build-apk.ps1 -Edition global` producing a standalone `283,331`-byte APK that installs side-by-side with the unchanged Chinese APK (`275,139` bytes).
+- **International UI & calendar localization**: Completed English UI across all 18 components, `App.tsx`, onboarding, and built-in English `UserGuideViewEn.tsx` (with 15 English AI self-test prompts). Removed Chinese lunar dates/shift badges in Global builds and added a **Sunday / Monday week-start toggle** (Global defaults to Sunday).
+- **English quick-add & global AI presets**: Extended `parser.mjs` with AM/PM and duration syntax (`9am-10:30am Deep work #WORK`, `3pm 1.5h Gym #HEALTH`). Added `AGENTS.en.md` and 6 OpenAI-compatible presets: **OpenAI (default)**, **OpenRouter**, **Google Gemini**, **Groq**, **DeepSeek**, and **local Ollama / LM Studio**.
+- **Global documentation**: Published `PUBLISH-EXPLANATION.en.md`, `README.md` (with real 100% English UI screenshots), and updated `BUILD-MANIFEST.json` / `SHA256SUMS.txt`.
+
 ## v2.4.0 (2026-12-25)
 
-### 日历五视图、AI 受控只读查询与备忘/统计全面升级
-- **日历五视图与纯离线农历节假日**：升级支持组合（月历+底轴）、纯月（核心/全部模式、短周期跨日横条与长期计划起止节点）、纵向时间×7 天周视图、单日精细日视图与日程清单视图（当日/本周/近 7/近 30/自定义）；内置纯离线农历（1900–2100）与中西方节日/法定休班徽标，支持「显示农历」开关与 5 主题周末分层底色。
-- **时间轴实时刷新与草案联动**：三视图时间红线支持每 5 分钟自动推进与切回前台即时刷新，跨午夜自动推进今日锚点；修复短时长任务在 `30px/h` 模式下的最小宽度锁死问题；修改 Routine / Plan 时长或偏好时间自动同步未确认草案（不影响已确认任务）。
-- **项目关联二级精力复盘与重叠去重统计**：全链路采用区间合并（Interval Union）口径去重统计实际占用时长（覆盖精力复盘与审核页精力分布，跨分类并发给出提示）；支持任务挂钩项目并在复盘页展开「分类 → 项目」二级明细。
-- **备忘录能力升级与低版本 Android 兼容**：补齐清单勾选模式、循环复查提醒、多词 AND 检索与标签精确匹配、批量操作与标签重命名/合并/删除、回收站清空/彻底删除及一键转 Routine/计划/倒计时；内置 SQLite `JSON1` 自动探测与 JS 精确回退，完整兼容 Android 8–10 机型。
-- **AI 全时段受控只读查询与导入配色校准**：新增 7 类只读白名单查询工具、`严格读审批` 开关、查询溯源胶囊与数据读取确认卡；`.json` / `.ics` 导入与冷启动引导接入分类配色校准面板；修复全量 JSON/Markdown 导出标签往返无损并附加无害 `generator` 归属字段。
-- **合规与门禁升级**：核心源码补齐 SPDX `Apache-2.0` 归属双行头，Web 与 Android 清单嵌入显隐式归属元数据。
+### 5-View Calendar, Controlled Read-Only AI Queries, Memos & Analytics
+- **5-view calendar & offline holidays**: Combined, Month (Compact/All), 7-Day Vertical Week, Day Timeline, and Agenda views with 1900–2100 offline lunar calendar and statutory rest-day badges (CN edition).
+- **Live timeline refresh & draft sync**: 5-minute auto-advancing time marker, foreground resume, midnight anchor rollover, and draft syncing when editing Routines/Plans.
+- **Interval Union analytics**: Deduplicated wall-clock time stats across Analytics and Review Hub with expandable `Category → Project` breakdown.
+- **Memo upgrades & Android 8–10 compatibility**: Checklist mode, recurring review reminders, multi-term AND search, batch tag cleanup, Trash empty/permanent delete, one-tap conversions, and SQLite `JSON1` detection with JS fallback.
+- **Controlled read-only AI queries & import calibrator**: 7 whitelisted read-only tools, strict read-approval toggle, query trace pills, and category color calibration on `.json`/`.ics` import.
 
 ## v2.0.0 (2026-12-24)
 
-### 端侧离线引擎与 Android 安装包封板
-- **纯离线端侧架构**：打通端侧 SQLite 数据库、三层规划、备忘录、倒计时、统计热力图与 BYOK HTTP AI 提案硬审批全链路，零后台依赖即可在 Android 手机、折叠屏与平板独立运行。
-- **安全与隐私加固**：API Key 接入 `AndroidKeyStore`（`AES-256-GCM`）硬件加密隔离存储；WebView 锁定 `https://chrono.local` 虚拟源与严格 CSP；公网 AI 接口强制 `https://`。
-- **开源合规**：正式采用 `Apache-2.0` 开源协议，附带完整 `LICENSE`、`NOTICE` 与开发者关于页信息。
+### Offline On-Device Engine & Android APK Release
+- Shipped on-device SQLite storage, 3-tier planning, memos, countdowns, analytics heatmap, and BYOK AI hard approval gate with `AndroidKeyStore` (`AES-256-GCM`) encryption under `Apache-2.0`.
